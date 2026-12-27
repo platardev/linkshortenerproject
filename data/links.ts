@@ -25,6 +25,18 @@ function isUniqueViolation(error: unknown): boolean {
   return false;
 }
 
+export async function getLinkByShortCode(
+  shortCode: string,
+): Promise<Link | null> {
+  const [link] = await db
+    .select()
+    .from(linksTable)
+    .where(eq(linksTable.shortCode, shortCode))
+    .limit(1);
+
+  return link ?? null;
+}
+
 export async function getLinksByUserId(userId: string): Promise<Link[]> {
   return db
     .select()
