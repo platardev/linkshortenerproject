@@ -9,13 +9,13 @@ export async function GET(
   const { shortCode } = await params;
   const link = await getLinkByShortCode(shortCode);
 
-  if (!link) {
+  if (!link || !link.isActive) {
     return new NextResponse("Short link not found", { status: 404 });
   }
 
   let destination: URL;
   try {
-    destination = new URL(link.url);
+    destination = new URL(link.originalUrl);
   } catch {
     return new NextResponse("Short link not found", { status: 404 });
   }
